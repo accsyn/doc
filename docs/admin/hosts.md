@@ -6,8 +6,8 @@ This guide explains how to use hosts and servers to enable automated deliveries 
 
 A host is a running instance of accsyn (API/web browser/CLI instances excluded) on behalf of your personal accsyn account. There are two types of hosts:
 
-- App; An app host is automatically spawned when running the accsyn Desktop app on a computer. Further on, when you access a workspace with the app or download/upload a delivery in the web browser through the app, a file transfer client is spawned.
-- Daemon; A daemon host is installed to be running in the background 24/7 on the computer, outside of the current logged in desktop. On Windows it runs as a Service, on Mac as a Launch Daemon and on Linux through systemd.
+- **App**; An app host is automatically spawned when running the accsyn Desktop app on a computer. Further on, when you access a workspace with the app or download/upload a delivery in the web browser through the app, a file transfer client is spawned.
+- **Daemon**; A daemon host is installed to be running in the background 24/7 on the computer, outside of the current logged in desktop. On Windows it runs as a Service, on Mac as a Launch Daemon and on Linux through systemd.
 
   
 
@@ -31,7 +31,7 @@ For daemon hosts, local file sharing requires that a client is manually installe
 
 A host can be configured to automatically download deliveries to a folder, this is very useful for providing automatic deliveries without any user intervention. This is done by configuring a local download path for the host.
 
-  
+Deliveries will also automically be submitted and run you have mapped the share or entire volume locally, see below.
 
 ### Local share mapping
 
@@ -39,7 +39,12 @@ By mapping shared folders locally, and exposing them as readable and writeable, 
 
 With **read** access, operators can **pull** (upload from your mapped folder onto main storage or a site). With **write** access, they can **push** (download from main storage or a site onto your mapped folder). Transfers require your Desktop App or User server client to be online — see [Map shares locally](#map-shares-locally) below.
 
-Share mappings can be configured in the **Desktop app** (Settings → Share mappings) or on the **Hosts** page in the web app for your own client — see the steps under [Map shares locally](#map-shares-locally).
+Share mappings can be configured at two places:
+
+- At the [Hosts](https://accsyn.io/hosts) page. 
+
+- In the **Desktop app** (Settings → Share mappings) or on the **Hosts** page in the web app for your own client — see the steps under [Map shares locally](#map-shares-locally).
+
 
 ### Sites — permanent remote office or cloud push and pull
 
@@ -159,13 +164,18 @@ Check the accsyn log that it is running properly, log location: /var/log/accsyn/
 
 ## Setup automated deliveries
 
-*Note: Skip this step if you seek to only setup local file sharing.*
+*Notes:* 
+
+*- Skip this step if you seek to only setup local file sharing.*
+
+*- Deliveries containing files on a locally mapped shared folder/home or volume will be initiated automatically, and stored with mirred path structure*
 
 When the host has been installed you will be brought to the host edit page, if not click the pencil icon on the host when it appears to bring up the editor:
 
 1. Enter the local path on your computer where you wish to have deliveries be downloaded to. A subfolder will be created for each sending workspace on transmit:
 
 ![](/assets/admin_hosts-9517d13227aa.png)
+
 
 2. Click Save when done.
 
@@ -179,7 +189,7 @@ Prerequisites:
 - Access to shared folders on at least one workspace.
 - Have a running host daemon/service\* on the machine, see installation instructions above.
 
-\*) if you are not able to install the daemon, you can still facilitate local file sharing but it will be run with the desktop app - remember to log on to your computer and have it running in the background (no GUI needed) in order for it to work.
+*\*) if you are not able to install the daemon, you can still facilitate local file sharing but it will be run with the desktop app - remember to log on to your computer and have it running in the background (no GUI needed) in order for it to work.*
 
   
 
@@ -245,14 +255,12 @@ For information on how to set environment variables so they apply to the accsyn 
   
 Check the log file for clues, start at the bottom and iterate backwards until you find error or warning messages.
 
-  
 
 Log file locations:
 
-- PC log file location: C:\ProgramData\accsyn\log\accsyn-daemon-log.txt
-- Mac & Linux log file location: /var/log/accsyn/accsyn-daemon-log.txt
+- PC log file location: ```C:\ProgramData\accsyn\log\accsyn-daemon-log.txt```
+- Mac & Linux log file location: ```/var/log/accsyn/accsyn-daemon-log.txt```
 
-  
 
 **I changed the user the daemon is running as but it will not start?**
 

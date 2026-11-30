@@ -4,20 +4,20 @@ This guide explains how to use accsyn as a file-sharing service — similar in r
 
 You can expose **specific subfolders of a project tree on production storage** to external users and partners without giving them the whole volume. That is the usual pattern for integrating vendors into production safely.
 
-Day-to-day sharing is managed in the **browser** on the **Storage** page (`/storage`). The [Desktop App](#desktop-app-storage-view) remains available if you prefer that workflow.
+Day-to-day sharing is managed in the **browser** on the **Collaboration** page (`/collaboration`, also at <https://accsyn.io/collaboration>). The [Desktop App](#desktop-app-storage-view) remains available if you prefer that workflow.
 
-## Storage page (browser)
+## Collaboration page (browser)
 
 ### Preparations
 
 1. Sign in at [accsyn.io](https://accsyn.io) (or your workspace hostname) as an elevated user — an administrator, or an employee with access to at least one volume.
-2. Open **Storage** from the workspace navigation.
+2. Open **Collaboration** from the workspace navigation.
 
 ![](/assets/admin_collaboration_manage_web.png)
 
 *Manage accsyn storage collaboration.*
 
-The Storage page has three areas:
+The Collaboration page has three areas:
 
 ### Location list
 
@@ -170,7 +170,7 @@ A home share gives a user a personal upload/download area. accsyn can create hom
 ### Create a home from Storage (browser)
 
 1. Sign in as an administrator (or employee with rights on the target volume).
-2. Open **Storage**, expand the volume, and ensure **Homes** is visible under that volume.
+2. Open **Collaboration**, expand the volume, and ensure **Homes** is visible under that volume.
 3. Right-click in the location list (or on a home/volume context where **New** → home is available) and create a **Home**.
 4. Choose the parent volume and user, then create.
 
@@ -236,7 +236,7 @@ For volumes, collections, revoke/deactivate, and more, see the full [Collaborati
 
 ## Desktop App Storage view
 
-The steps below are for users who prefer the **Desktop App**. Browser Storage covers the same sharing concepts; use this section when working in the app.
+The steps below are for users who prefer the **Desktop App**. The browser **Collaboration** page covers the same sharing concepts; use this section when working in the app.
 
 ### Preparations
 

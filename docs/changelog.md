@@ -36,7 +36,6 @@ All notable changes to the accsyn platform are documented here, most recent rele
 - [WEB] Notify if a new version of the accsyn web UI is available, with reload button.
 - [WEB] Warn if reloading or leaving page when a browser file transfer is active.
 - [WEB] Support for disabling users globally across all workspaces.
-- [CORE] Auto inactivate (archive) shared folders and collections not accessed in 1 year.
 - [CORE] Auto delete shared folders and collections not accessed in 2 years.
 - [APP] Improved publish - enable browse of publish asset, not only drag-n-drop. Clarified publish entry.
 
@@ -55,7 +54,7 @@ All notable changes to the accsyn platform are documented here, most recent rele
 **Major features**
 
 - [WEB/CORE] Support for end users access of shares (shared folders, collections & homes) in the web browser, with support for download and upload through desktop app or web browser (single files, ZIP of entire share/arbitrary selection to be added in future release). Mirror path transfers are supported, if local share mappings are configured in client.
-- [WEB] Collaboration/File Sharing now implemented in browser @ Storage page (https://accsyn.io/storage), offering the same funcationality as in the Desktop app - share folders, grant access to users and audit permissions.
+- [WEB] Collaboration/File Sharing now implemented in browser @ Collaboration page (https://accsyn.io/collaboration), offering the same funcationality as in the Desktop app - share folders, grant access to users and audit permissions.
 - [WEB/CORE] Support for theme "projects", allowing customising delivery and share recipient pages. Default project for entire workspace can be set, as well as default for deliveries, requests, streams and shares.
 - [APP] Added support for downloading/uploading from/to shares in the browser.
 

@@ -159,7 +159,7 @@ We will walk through three different approaches:
 
 This is the option to use if the vendor has not mapped the volume at their end, but it also works if they have mapped the volume — a delivery download will in that case be spawned on delivery submission.
 
-1. Log on to https://accsyn.io/storage as an operator (admin or employee role).
+1. Log on to https://accsyn.io/collaboration as an operator (admin or employee role).
 2. Choose the source assets to send to the vendor <code>scd/0010/0010/src/plates</code> at volume **proj**.
 3. Click the **Share** button and then **Deliver**.
 4. Enter the vendor email as recipient **emma@compersinc.com**.

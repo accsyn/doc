@@ -55,7 +55,7 @@ When created, status defaults to **enabled**.
 
 - **Background**; Choose the resource to use for background image/wallpaper/canvas behind the delivery/share box.
 - **Show workspace name/logo in delivery/share title**; When enabled, the workspace badge (logo/name) is shown in the title area of share, download, upload and stream pages.
-- **Show footer on delivery pages**; When enabled, the accsyn footer is shown at the bottom of download, upload and stream pages using this project theme.
+- **Show accsyn footer on delivery pages**; When enabled, the accsyn footer is shown at the bottom of download, upload and stream pages using this project theme.
 - **Make default for:**; Choose to make it the default project for a given delivery type or share.
 - **Info messages:**; Show additional info messages at the bottom of delivery and share boxes.
 

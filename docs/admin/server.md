@@ -270,11 +270,10 @@ Right click the lane, choose the assigned engine and then choose Enable/Disable.
 ### Settings
 
   
-
 File transfers
 
-- Ports; Configure the accsyn ports this server should listen to during file transfers with the high speed encrypted built-in accsyn protocol (ASC) and web browser transfers (HTTPS). Storage servers need this port.
-- WAN IP; The WAN IP this server is reachable at. By default accsyn backend detects the WAN IP and reports this to clients out there, override this with a custom IP here.
+- **Ports**; Configure the accsyn ports this server should listen to during file transfers with the high speed encrypted built-in accsyn protocol (ASC) and web browser transfers (HTTPS). Storage servers need this port.
+- **WAN IP**; The WAN IP this server is reachable at. By default accsyn backend detects the WAN IP and reports this to clients out there, override this with a custom IP here.
 
 For servers serving volumes, the state of the most recent connectivity test is displayed. This status is reset every time ports or WAN IP are reconfigured. To have the test run again, click the button on the right hand side. As part of the test, accsyn will start TCP test servers on the machine and try to validate each configured port.
 
@@ -282,13 +281,13 @@ For servers serving volumes, the state of the most recent connectivity test is d
 
 Compute
 
-- Compute lanes; The number of lanes, e.g. virtual compute servers, that this server should have. Allows for parallelism, executing different resource consuming engines/apps at the same time.
+- **Compute lanes**; The number of lanes, e.g. virtual compute servers, that this server should have. Allows for parallelism, executing different resource consuming engines/apps at the same time.
 
   
 
 Advanced
 
-- Client config; Advanced client configurations - IP overrides.
+- **Client config**; Advanced client configurations - IP overrides.
 
   
 
@@ -297,16 +296,11 @@ Advanced
 By default, accsyn routes traffic using the detected WAN IPs of each endpoint (see WAN IP setting above). If a client fails to connect to the WAN IP, it automatically tries the server's LAN IP addresses, this usually solves problems where both client and server are behind the same router.
 
 To permanently add a route between server and client, add an IP override here. An IP override defines which IP address a client should be able to reach the server at, overriding the default WAN connection behaviour.
-
   
 
 Enable IP overrides; Enable or disable this feature, keeping the config.
 
-  
-
 List of IP overrides; Use the delete/trashcan icon button to remove an override.
-
-  
 
 Add override:
 
@@ -343,21 +337,21 @@ Alternative 1 - using GUI tool
 
 Alternative 2 - using a command prompt
 
-- Open windows command prompt (run cmd.exe)
-- To stop the daemon: scstop accsyndaemon
-- To start the daemon: scstart accsyndaemon
+- Open windows command prompt (run cmd.exe as administrator)
+- To stop the daemon: ```sc stop accsyndaemon```
+- To start the daemon: ```sc start accsyndaemon```
 
 Mac
 
-- Open a terminal, with a user that has admin rights on the system
-- To stop the daemon: sudo launchctl start com.accsyn.daemon
-- To start the daemon: sudo launchctl start com.accsyn.daemon
+- Open a terminal as a user that has admin rights on the system
+- To stop the daemon: ```sudo launchctl start com.accsyn.daemon```
+- To start the daemon: ```sudo launchctl start com.accsyn.daemon```
 
 Linux
 
 - Open a terminal, with a user that has admin rights on the system
-- To stop the daemon: sudo systemctl stop accsyndaemon
-- To start the daemon: sudo systemctl start accsyndaemon
+- To stop the daemon: ```sudo systemctl stop accsyndaemon```
+- To start the daemon: ```sudo systemctl start accsyndaemon```
 
 *NOTE: This might vary on different Linux distros.*
 
@@ -417,11 +411,11 @@ Example launchdaemon plist for configuring  accsyn to be run as user "anna":
 
 Linux
 
-- Open a terminal and switch to root: sudo -s
-- Stop accsyndaemon: systemctl stop accsyndaemon
-- Edit /etc/systemd/system/accsyndaemon.service and add the user, see example below.
-- Change ownership to new user for /var/log/accsyn, /var/lib/accsyn and /tmp/.accsyn (if exists).
-- Start daemon again: systemctl start accsyndaemon
+- Open a terminal and switch to root: ```sudo -s```
+- Stop accsyndaemon: ```systemctl stop accsyndaemon```
+- Edit ```/etc/systemd/system/accsyndaemon.service``` and add the user, see example below.
+- Change ownership to new user for ```/var/log/accsyn```, ```/var/lib/accsyn``` and ```/tmp/.accsyn``` (if exists).
+- Start daemon again: ```systemctl start accsyndaemon```
 
   
 
@@ -457,7 +451,7 @@ Windows
 
 Mac
 
-- Stop the daemon: sudo launchctl unload /Library/LaunchDaemons/com.accsyn.daemon.plist
+- Stop and unload the daemon config: ```sudo launchctl unload /Library/LaunchDaemons/com.accsyn.daemon.plist```
 - Edit the launchdaemon plist and add the keys:
 
 ```xml
@@ -470,21 +464,23 @@ Mac
 </dict>
 ```
 
-- Load & start the daemon again: sudo launchctl load /Library/LaunchDaemons/com.accsyn.daemon.plist
+- Load & start the daemon again: ```sudo launchctl load /Library/LaunchDaemons/com.accsyn.daemon.plist```
 
 Linux
 
 - Edit /etc/systemd/system/accsyndaemon.service and add the environment, one line per item:
 
+```ìni
 [Service]
 
 ..
 
 Environment="MY_VAR=my_value"
+````
 
-- Reload daemons: sudo systemctl daemon-reload
-- Restart accsyn daemon: sudo systemctl restart accsyndaemon
-- Verify: sudo systemctl show accsyndaemon --property=Environment
+- Reload daemons: ```sudo systemctl daemon-reload```
+- Restart accsyn daemon: ```sudo systemctl restart accsyndaemon```
+- Verify: ```sudo systemctl show accsyndaemon --property=Environment```
 
   
 
@@ -492,7 +488,7 @@ Environment="MY_VAR=my_value"
 
   
 
-### Enabling low port file transfers
+### Enabling low port file transfers on Linux/Unix
 
 To be able to have the server bind to a port < 1024, permission needs to be granted in the operating system. Launch a terminal as root and run:
 
@@ -531,16 +527,13 @@ accsyn also installs a watchdog that checks the daemon every 5 min and restarts 
 Major updates to accsyn, that require all servers/clients to be re-installed and might break backward compatibility, are called a major version upgrade. For example going from version 2.x to 3.x. This upgrade action will be planned together with you as the domain admins, with the built-in safety that clients will be warned and forced to upgrade directly when launching the desktop app. 
 
   
-
 *Note: Before doing an upgrade, older versions will be saved and can be restored if the upgrade fails.*
 
-  
 
 Minor updates and bug fixes are deployed regularly and announced by email after they complete, including changelog and links to updated installers, for example updating from v3.2 to v3.3.
-
   
 
-IMPORTANT NOTE: We constantly update accsyn backend and make sure it is compatible with the servers and clients deployed within your organisation, and if we perform a major upgrade with breaking changes we give a heads-up far in advance enabling you to plan an upgrade date with our support team - to minimise downtime and production outage.
+**IMPORTANT NOTE: We constantly update accsyn backend and make sure it is compatible with the servers and clients deployed within your organisation, and if we perform a major upgrade with breaking changes we give a heads-up far in advance enabling you to plan an upgrade date with our support team - to minimise downtime and production outage.**
 
   
 

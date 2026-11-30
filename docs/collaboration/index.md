@@ -2,7 +2,7 @@
 
 This page introduces the accsyn File Sharing subsystem — available from web app and integrated with the accsyn [Desktop App](/desktop-app/).
 
-The core feature: **share specific subfolders of a project tree on production storage** — not the whole volume — so external users and partners can work inside production safely. Access is controlled with ACLs. Manage shares in the browser **Storage** page; transfers use the secure, resumable and accelerated [ASC](/whitepaper/) protocol with the accsyn Desktop App or [User Server](/admin/hosts).
+The core feature: **share specific subfolders of a project tree on production storage** — not the whole volume — so external users and partners can work inside production safely. Access is controlled with ACLs. Manage shares in the browser **Collaboration** page (`/collaboration`); transfers use the secure, resumable and accelerated [ASC](/whitepaper/) protocol with the accsyn Desktop App or [User Server](/admin/hosts).
 
 ## Get started
 
@@ -78,4 +78,4 @@ Site servers sync material between HQ and the remote site, serve shared storage 
 
 See [Site administration](/admin/site/) and the [Remote office sync](/tutorials/remote-office-sync/) tutorial.
 
-Next: [Manage collaboration (Storage)](/collaboration/manage/)
+Next: [Manage collaboration](/collaboration/manage/)
