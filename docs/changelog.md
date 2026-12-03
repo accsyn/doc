@@ -2,6 +2,32 @@
 
 All notable changes to the accsyn platform are documented here, most recent release first.
 
+
+<div class="release-card" markdown>
+
+## v3.7-3 <small>December 3, 2026</small>
+
+**Changes**
+
+- [WEB] App download is now the default preselected transfer method overall.
+
+**Minor features**
+
+- [WEB/APP] When dropping a file in app transfer mode, it does not switch to web upload. Instead the app shows a drop area were use have to re-drop the files once more to initiate app upload.
+- [APP] Improved styling of native mac file browser.
+- [WEB] Show server process log on job task view.
+- [APP] Initially select workspace on login, if access to more than one.
+- [WEB FILE BROWSER] Sort file list by columns, select all/none/invert.
+- [WEB/LOGIN] Microsoft and Github added as supported external login and identity providers.
+
+**Bug fixes**
+
+- [WEB] Fixed try selector date bug in process log viewer.
+- [WEB TRANSFER] Fixed mirror paths transfer bug with own clients. 
+
+</div>
+
+
 <div class="release-card" markdown>
 
 ## v3.7-2 <small>November 27, 2026</small>

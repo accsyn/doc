@@ -27,13 +27,13 @@ You create a delivery from uploaded files or from existing storage content, add 
 
 Recipients receive an email with a link and instructions for downloading (or uploading) the files on their computer.
 
-They are guided to install and use the Desktop App (recommended default) for accelerated ASC transfers. For smaller packages, they may download in the browser instead.
+Transfers default to the Desktop App for accelerated ASC. Recipients switch to browser download only as a fallback when they cannot use the app (see [Receive a delivery](/delivery/receive/)).
 
 ## How does accsyn handle very large files and folders?
 
 Browser transfer is supported for convenience, but large deliveries are designed around the **accsyn Desktop App** running in the background. That is how you send folders with many files at terabyte scale over a link: ASC handles acceleration, encryption, and resume — without requiring recipients to stage a ZIP of the whole package.
 
-The first time, the user chooses the web browser or the Desktop App. App installation is streamlined. Benefits of the Desktop App over the browser:
+The Desktop App is the default transfer method; browser transfer is an explicit fallback. App installation is streamlined. Benefits of the Desktop App over the browser:
 
 - **Accelerated ASC transfers** — proprietary TCP file transfer with strong encryption (see the [Whitepaper](/whitepaper/)).
 - **Native folders** — transfer folder trees without compressing them first; browsers do not support folder download/upload the same way.

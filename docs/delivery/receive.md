@@ -50,18 +50,24 @@ After you sign in, you see the delivery view with the package contents. You can 
 
 Click **DOWNLOAD NOW**:
 
-![](/assets/delivery_receive_choose_method.png)
+**Desktop App is the default.** Transfers use the accsyn Desktop App over the secure, accelerated ASC protocol — background download, full folder support (including very large packages), and resume if interrupted.
 
-*Screenshot of a delivery and download options.*
+You do **not** need to pick a method every time. The first time you transfer, you are guided to install and use the app (if it is not already installed). After that, downloads continue with the Desktop App unless you change the method.
 
-You are offered two options:
+#### Switching to browser download (fallback)
 
-- **USE ACCSYN FOR …** — (Desktop App) Recommended for stable, secure, accelerated deliveries. The app downloads in the background over ASC, supports full folders (including very large packages), and resumes if interrupted.
-- **PROCEED WITH BROWSER** — Secure browser download, but not accelerated or resumable in the same way.
+If you cannot use the Desktop App (for example install policy, locked-down machine, or a very small single-file package), switch manually to browser transfer:
 
-*Important: Web browsers do not download multiple files or folders natively. If the delivery is not a single file, accsyn may try to ZIP the whole delivery first — which can take a long time for large folders. Prefer the Desktop App for multi-file or large deliveries.*
+1. On the delivery page, use the transfer-method hint (for example **Download using desktop app, switch to browser**).
+2. Or, when asked how to proceed, choose **Switch to browser**.
 
-After you choose a method, you are asked where to save. Confirm to start the download:
+![](/assets/delivery_receive_switch_browser.png)
+
+*Screenshot of browser transfer confirmation.*
+
+Browser download is secure but not accelerated or resumable like ASC. Web browsers also do not download multiple files or folders natively — for multi-file packages, accsyn may ZIP the delivery first (slow and size-limited for large folders). Prefer the Desktop App whenever you can.
+
+After the method is set, you are asked where to save. Confirm to start the download:
 
 ![](/assets/delivery_receive_downloading.png)
 
@@ -69,12 +75,16 @@ After you choose a method, you are asked where to save. Confirm to start the dow
 
 *Notes:*
 
-- *Browser download — do not close or reload the page until the transfer finishes.*
-- *Desktop App — you can close the browser and reopen it later to check progress. If you log out of the computer or quit the app, the transfer pauses and resumes when you sign in and start the app again.*
+- *Desktop App (default) — you can close the browser and reopen it later to check progress. If you log out of the computer or quit the app, the transfer pauses and resumes when you sign in and start the app again.*
+- *Browser download (fallback) — do not close or reload the page until the transfer finishes.*
 
 ### Upload to a request
 
-For an upload request, you see files already uploaded (by you or others) and an **UPLOAD NOW** button. Use the same browser-or-app choice; browser upload is somewhat accelerated and supports multiple files, but large folder trees are still best handled with the Desktop App and ASC.
+For an upload request, you see files already uploaded (by you or others) and an **UPLOAD NOW** button. The same policy applies: the **Desktop App is the default**; switch to browser only if you cannot use the app. Large folder trees are still best handled with the Desktop App and ASC.
+
+#### Dropping files in the browser while app transfer is selected
+
+If your preference is still Desktop App and you drop files onto the upload area in the browser, accsyn does **not** silently switch to browser upload. Instead the Desktop App opens a drop dialog — **drop the same files again in that app window** to start the upload over ASC. To upload entirely in the browser without the app, switch to browser transfer first (see above), then drop or browse for files.
 
 Upload requests also appear under **Uploads** in the left menu.
 
